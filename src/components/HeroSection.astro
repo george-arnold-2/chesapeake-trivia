@@ -1,71 +1,68 @@
 ---
 import Icon from "./Icon.astro";
-import LogoMark from "./LogoMark.astro";
-import { images, site } from "../data/site";
+import { mavericks } from "../data/site";
 ---
 
-<section class="hero-maritime relative w-full overflow-hidden px-md py-xl lg:px-lg">
-	<div class="nautical-grid absolute inset-0"></div>
-	<div class="pointer-events-none absolute -right-16 -top-16 opacity-[0.12] md:-right-20 md:-top-20 md:opacity-[0.14]">
-		<LogoMark class="h-72 w-72 md:h-96 md:w-96" variant="light" showBadge={false} />
+<section class="relative overflow-hidden bg-primary text-on-primary" aria-labelledby="home-hero-title">
+	<div class="mx-auto flex max-w-container-max items-center px-md lg:px-lg">
+		<div class="relative z-10 py-9 sm:py-lg md:w-1/2 md:py-xl">
+			<p class="font-label-caps text-sm font-bold uppercase tracking-[0.15em] text-primary-fixed-dim">
+				{mavericks.neighborhood}
+			</p>
+			<h1 id="home-hero-title" class="hero-title mt-sm font-display-lg uppercase">
+				Trivia at <span class="block">{mavericks.name}</span>
+			</h1>
+			<p class="mt-md text-xl font-semibold text-secondary-fixed-dim sm:text-2xl">
+				{mavericks.schedule} <time datetime={mavericks.startTime}>{mavericks.time}</time>
+			</p>
+			<p class="mt-1 text-sm text-primary-fixed-dim">
+				Holiday break on <time datetime={mavericks.holidayBreak.date}>{mavericks.holidayBreak.label}</time>.
+			</p>
+			<a
+				class="cta-link maritime-btn mt-md inline-flex items-center gap-2 rounded-sm bg-secondary px-md py-sm text-label-caps uppercase text-on-secondary shadow-crisp-sm"
+				href={mavericks.directionsUrl}
+			>
+				<Icon name="directions" />
+				Get Directions
+			</a>
+		</div>
 	</div>
 
-	<div class="relative z-10 mx-auto flex max-w-container-max flex-col items-center gap-xl md:flex-row">
-		<div class="reveal w-full space-y-md md:w-1/2">
-			<div class="inline-flex items-center gap-2 rounded-full border border-secondary-container/70 bg-secondary px-3 py-1 shadow-crisp-sm">
-				<Icon name="local_activity" class="text-on-secondary text-sm" />
-				<span class="font-label-caps text-[10px] uppercase text-on-secondary">
-					Established in {site.location} &middot; {site.established}
-				</span>
-			</div>
-
-			<h1 class="font-display-lg text-5xl uppercase leading-tight text-on-primary md:text-7xl">
-				Connecting Annapolis Through the Power of Trivia
-			</h1>
-			<p class="font-body-lg text-body-lg max-w-[36rem] text-primary-fixed-dim/90">
-				Vibrant local hosting for adults thirsty for real connection. We turn local bars and pubs into
-				buzzing hubs of camaraderie and friendly competition.
-			</p>
-
-			<div class="flex flex-wrap gap-md pt-md">
-				<a
-					class="cta-link maritime-btn flex items-center gap-2 rounded-sm bg-secondary px-lg py-md font-label-caps uppercase text-on-secondary shadow-crisp-md"
-					href="#booking-form"
-				>
-					<Icon name="handshake" />
-					Partner With Us
-				</a>
-				<a
-					class="cta-link flex items-center gap-2 rounded-sm border-2 border-primary-fixed-dim px-lg py-md font-label-caps uppercase text-primary-fixed-dim transition-all hover:bg-primary-fixed-dim hover:text-primary"
-					href={site.instagramUrl}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<Icon name="instagram" class="h-5 w-5" />
-					Follow on Instagram
-				</a>
-			</div>
-		</div>
-
-		<div class="reveal reveal-delay-1 relative w-full md:w-1/2">
-			<div class="aspect-video rounded-sm border-4 border-white/20 bg-white/5 p-2 shadow-crisp-lg">
-				<img
-					src={images.hero}
-					alt="Vibrant local trivia night"
-					class="h-full w-full rounded-sm object-cover brightness-75 grayscale transition-all duration-700 hover:grayscale-0"
-					loading="eager"
-				/>
-			</div>
-
-			<div
-				id="parallax-badge"
-				class="absolute -bottom-10 -left-3 z-20 flex h-32 w-32 rotate-[-12deg] flex-col items-center justify-center rounded-full border-2 border-primary bg-surface-container-low p-4 text-center shadow-crisp-md transition-transform duration-300 ease-out sm:-left-10"
-			>
-				<Icon name="diversity_3" class="text-secondary text-3xl" />
-				<p class="mt-1 text-[10px] font-bold uppercase leading-tight text-primary">Community<br />Driven</p>
-				<div class="my-1 h-px w-8 bg-primary/20"></div>
-				<p class="text-[8px] font-medium text-on-surface-variant">Est. {site.established}</p>
-			</div>
-		</div>
+	<div class="hero-photo relative aspect-[3/2] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[52%]">
+		<img
+			{...mavericks.photo}
+			srcset={`/images/mavericks-hero-small.webp 900w, ${mavericks.photo.src} ${mavericks.photo.width}w`}
+			sizes="(min-width: 48rem) 52vw, 100vw"
+			class="absolute inset-0 h-full w-full object-cover"
+			fetchpriority="high"
+		/>
 	</div>
 </section>
+
+<style>
+	.hero-title {
+		font-size: clamp(2.625rem, 8.6vw, 4.5rem);
+		line-height: 1.04;
+	}
+
+	.hero-photo img {
+		object-position: center 16%;
+	}
+
+	.hero-photo::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to bottom, var(--color-primary), transparent 18%);
+	}
+
+	@media (min-width: 48rem) {
+		.hero-title {
+			font-size: clamp(3.25rem, 6.3vw, 6rem);
+		}
+
+		.hero-photo::after {
+			background: linear-gradient(to right, var(--color-primary), transparent 24%);
+		}
+	}
+</style>

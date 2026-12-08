@@ -20,12 +20,29 @@ export const navLinks = [
     { label: 'Partner With Us', href: '/partner-with-us', featured: true },
 ];
 
+const mavericksAddress = '132 Dock Street, Annapolis, MD';
+
+export const mavericks = {
+    name: 'Mavericks',
+    neighborhood: 'Downtown Annapolis',
+    address: mavericksAddress,
+    schedule: 'Every Tuesday at',
+    time: '7 PM',
+    startTime: '19:00',
+    holidayBreak: { date: '2026-12-22', label: 'Dec. 22, 2026' },
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mavericksAddress)}`,
+    photo: {
+        src: '/images/mavericks-hero.webp',
+        alt: 'The illuminated Mavericks sign above the taps at the Annapolis bar',
+        width: 1600,
+        height: 1406,
+    },
+};
+
 export const images = {
     avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAALWXRt7Z2jQxuS26a5cEKiPieGTsVGTV7EZjAiiVVyObv_tb9W3SImunvZvK3_8gV96dCoZuiUibDEHo5zbQmR0XSUvleYSkilBnCeb9xtXlGykGwoe9Ao1ck6vRT4zFiRY45f3ErNSYLsCZEVBJVIMzCuXYGGY4PK1M0Ql2vbwsSmx9ifN-HeF9TSpfRV1-PU2u5ee5HPCueBgQx4YuDIqyWatm9IhbQFNaxA1jgr-bTc-CkHTplqBKkdELs5KTcfBjd5V9qWII',
-    hero: '/images/host-hero.jpg',
     host: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDl5rfqhE7l1nauMM6eGX6ManAjK3RctH7IQE6xdztpRn6ebSq5w_UaV3BmYK9hi-6hhia9zOyhmFzqg748jD47q7dQ6Y9PUAKSP7UD2kDuGlNpi7f6InV7Y_32bTJbCcav3XHodInBzCUEMwkJLSE03f3QwaFwJWgQqp4kpKd0KRn9QnCn99ZJBc74_q_75lK1-3PKAHKQ2T9MdglRFeg9SkE5QERwAo_iVnzdQcgiZeC1_pWaa3sfcwRNIZZw8cWgmTb2EwwnT7Q',
-    partner:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuCHOe8lQbzEwuvBHvp9FcCbMI5SPxuaLyHnOfO-hX27QMMmG5BNjPTT4J-_zF7fhv0wFxuRe3XcNol6MyJDtla9E_0rajcFSQlrG3bM6DwB59UoFcRmLpqkdJ4GZ1iNT-vHc2e1RCX_UjdItq_aQmKx3thCgJKWMtSvEoaheALKQEOgX0CopTwEXreucrZLMRVLhJbukdRC3jVLmj3mdWsZvyoUrFqkecPWOCtgVk1yVXSBhApf0CfP8NhHda86eNfGQ0fGtYRfpMM',
+    partner: '/images/host-hero.jpg',
     award: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBxOzOJ8lkU5Yf-0JAeug7WRMdDt7hrMxF7-4tNWbVdC8LYJRH1cxsZNaywNlTUOFKj9TshxIwNCuWZsnhrZMVXDBV-v9J7rRXOrySiZG7mXrNvxvIdzOxlLUx97BPvuEztWpntkrLWmrPC0unAJoCdv2bnXzZMOGNMO1mtyp2hpndIo9nxquNsSgzenKLHZCQMtIlCeXri-4LU9iRSfKvT1TK4Ddvngx-llvZsrha68hwOJ9lHbLvkhjyKSijnX6oDtGasAfot2iI',
 };
 

@@ -19,7 +19,6 @@
 		revealElements.forEach((element) => element.classList.add("active"));
 	}
 
-	const parallaxBadge = document.getElementById("parallax-badge");
 	const parallaxHost = document.getElementById("parallax-host");
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -30,10 +29,6 @@
 		const centerY = window.innerHeight / 2;
 		const moveX = (event.clientX - centerX) / 50;
 		const moveY = (event.clientY - centerY) / 50;
-
-		if (parallaxBadge) {
-			parallaxBadge.style.transform = `rotate(-12deg) translate(${moveX * -1.5}px, ${moveY * -1.5}px)`;
-		}
 
 		if (parallaxHost) {
 			parallaxHost.style.transform = `translate(${moveX * 0.5}px, ${moveY * 0.5}px)`;

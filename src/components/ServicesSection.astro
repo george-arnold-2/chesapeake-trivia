@@ -3,22 +3,22 @@ import Icon from "./Icon.astro";
 import { images, partnerBenefits, site } from "../data/site";
 ---
 
-<section class="section-band w-full border-b border-primary/10 px-md py-xl" id="services">
+<section class="section-band w-full scroll-mt-20 border-b border-primary/10 px-md py-lg md:py-xl" id="services">
 	<div class="mx-auto max-w-container-max">
-		<div class="reveal mx-auto mb-xl max-w-3xl rounded-sm border-2 border-primary bg-white/82 p-lg text-center shadow-crisp-offset backdrop-blur-sm">
+		<div class="reveal mx-auto mb-md max-w-3xl rounded-sm border-2 border-primary bg-white/82 p-md text-center shadow-crisp-offset backdrop-blur-sm sm:p-lg md:mb-lg">
 			<div class="mb-4 flex justify-center">
 				<Icon name="auto_awesome" class="text-secondary text-5xl" />
 			</div>
-			<h2 class="font-headline-lg text-5xl uppercase text-primary">Annapolis Trivia for the Local Community</h2>
+			<h2 class="font-headline-lg text-headline-lg-mobile uppercase text-primary sm:text-5xl">Annapolis Trivia for the Local Community</h2>
 			<p class="mt-2 font-label-caps text-xs uppercase text-on-surface-variant">
 				Connecting people, one question at a time
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 gap-gutter md:grid-cols-12">
-			<div class="reveal group relative overflow-hidden rounded-sm border-2 border-outline-variant bg-white/90 p-lg backdrop-blur-sm transition-all hover:border-primary hover:shadow-crisp-md md:col-span-8">
-				<div class="flex flex-col gap-lg md:flex-row">
-					<div class="flex-1">
+		<div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+			<div class="reveal group relative overflow-hidden rounded-sm border-2 border-outline-variant bg-white/90 p-md backdrop-blur-sm transition-all hover:border-primary hover:shadow-crisp-md sm:p-lg lg:col-span-8">
+				<div class="grid items-center gap-md md:grid-cols-2 lg:gap-gutter">
+					<div class="min-w-0">
 						<div class="mb-sm flex items-center gap-2">
 							<Icon name="store" class="text-primary" />
 							<h3 class="font-headline-lg text-2xl uppercase text-primary">The Small Business Partnership</h3>
@@ -27,7 +27,7 @@ import { images, partnerBenefits, site } from "../data/site";
 							Turn slow nights into your busiest shifts. Our community-focused trivia brings regulars and new
 							faces together over local craft brews and great food.
 						</p>
-						<ul class="mb-lg space-y-sm">
+						<ul class="mb-md space-y-sm">
 							{
 								partnerBenefits.map((benefit) => (
 									<li class="flex items-center gap-sm text-sm font-medium text-on-surface">
@@ -45,18 +45,21 @@ import { images, partnerBenefits, site } from "../data/site";
 							<Icon name="arrow_forward" class="text-sm" />
 						</a>
 					</div>
-					<div class="h-48 w-full shrink-0 overflow-hidden rounded-sm border border-outline-variant bg-surface-container p-1 md:h-auto md:w-64">
+					<div class="overflow-hidden rounded-sm border border-outline-variant bg-surface-container p-1">
 						<img
 							src={images.partner}
-							alt="Local bar trivia crowd"
-							class="h-full w-full rounded-sm object-cover brightness-90 grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+							alt="The Chesapeake Trivia host at a table with a microphone and laptop"
+							width="850"
+							height="735"
+							class="h-auto w-full rounded-sm"
 							loading="lazy"
+							decoding="async"
 						/>
 					</div>
 				</div>
 			</div>
 
-			<div class="reveal reveal-delay-1 relative flex flex-col justify-between overflow-hidden rounded-sm border-2 border-primary bg-primary p-lg text-on-primary md:col-span-4">
+			<div class="reveal reveal-delay-1 relative flex flex-col justify-between overflow-hidden rounded-sm border-2 border-primary bg-primary p-md text-on-primary sm:p-lg lg:col-span-4">
 				<div class="absolute -bottom-4 -right-4 opacity-10">
 					<Icon name="cake" class="text-9xl" />
 				</div>
@@ -70,7 +73,7 @@ import { images, partnerBenefits, site } from "../data/site";
 						to any venue in town.
 					</p>
 				</div>
-				<div class="mt-lg border-t border-white/10 pt-md">
+				<div class="mt-md border-t border-white/10 pt-sm sm:mt-lg sm:pt-md">
 					<p class="mb-base text-[10px] font-bold uppercase text-primary-fixed-dim/60">Inquire for Custom Quote</p>
 					<a class="cta-link inline-flex font-headline-lg text-2xl uppercase transition-colors hover:text-secondary" href="#booking-form">
 						Book an Event
@@ -78,7 +81,7 @@ import { images, partnerBenefits, site } from "../data/site";
 				</div>
 			</div>
 
-			<div class="reveal reveal-delay-1 group relative overflow-hidden rounded-sm border-2 border-outline-variant bg-white/90 p-lg backdrop-blur-sm md:col-span-4">
+			<div class="reveal reveal-delay-1 group relative overflow-hidden rounded-sm border-2 border-outline-variant bg-white/90 p-md backdrop-blur-sm sm:p-lg lg:col-span-4">
 				<div class="mb-sm flex items-start justify-between">
 					<h3 class="font-headline-lg text-2xl uppercase text-primary">The Adults' Social Hub</h3>
 					<Icon name="wine_bar" class="text-secondary" />
@@ -99,7 +102,7 @@ import { images, partnerBenefits, site } from "../data/site";
 				</div>
 			</div>
 
-			<div class="reveal reveal-delay-2 relative flex items-center gap-lg rounded-sm border-2 border-outline-variant bg-white/70 p-lg backdrop-blur-md md:col-span-8">
+			<div class="reveal reveal-delay-2 relative flex items-center gap-md rounded-sm border-2 border-outline-variant bg-white/70 p-md backdrop-blur-md sm:gap-lg sm:p-lg lg:col-span-8">
 				<div class="weathered-wood absolute inset-0 opacity-5"></div>
 				<div class="relative z-10 hidden shrink-0 sm:block">
 					<div class="h-20 w-20 rotate-3 rounded-sm border-2 border-secondary bg-white p-1 transition-transform duration-500 hover:rotate-0">

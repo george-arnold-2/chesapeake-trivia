@@ -3,17 +3,14 @@ import Icon from "./Icon.astro";
 import { communityPillars, inquiryTypes, site } from "../data/site";
 ---
 
-<section class="ocean-field relative overflow-hidden py-xl" id="booking-form">
+<section class="ocean-field relative scroll-mt-20 overflow-hidden py-lg md:py-xl" id="booking-form">
 	<div class="pointer-events-none absolute -bottom-10 -right-10 opacity-5">
 		<Icon name="chat_bubble" class="text-[300px] text-primary" />
 	</div>
 
 	<div class="booking-grid relative z-10 mx-auto grid max-w-container-max grid-cols-1 gap-xl px-md lg:grid-cols-2">
 		<div class="booking-form-panel">
-			<div class="reveal relative rounded-sm border-2 border-primary bg-white p-lg shadow-crisp-offset md:p-xl">
-				<div class="absolute right-4 top-4 text-primary opacity-20">
-					<p class="font-label-caps text-[10px]">LOG NO. 2026-A</p>
-				</div>
+			<div class="reveal relative rounded-sm border-2 border-primary bg-white p-md shadow-crisp-offset lg:p-lg xl:p-xl">
 				<div class="mb-md border-b-2 border-outline-variant pb-4">
 					<h3 class="font-headline-lg text-3xl uppercase text-primary">Event Dispatch Log</h3>
 					<p class="font-body-sm mt-1 text-on-surface-variant">Submit your partnership or event inquiry</p>
@@ -30,26 +27,28 @@ import { communityPillars, inquiryTypes, site } from "../data/site";
 					<input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 					<div class="grid grid-cols-1 gap-md pt-2">
 						<div class="space-y-2">
-							<label class="font-label-caps text-[11px] font-bold uppercase text-primary" for="contact-name">
+							<label class="font-label-caps text-xs font-bold uppercase text-primary" for="contact-name">
 								Contact Name
 							</label>
 							<input
 								id="contact-name"
 								class="h-12 w-full rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-secondary/30"
 								placeholder="E.g. Sam Annapolis"
+								autocomplete="name"
 								required
 								name="contact_name"
 								type="text"
 							/>
 						</div>
 						<div class="space-y-2">
-							<label class="font-label-caps text-[11px] font-bold uppercase text-primary" for="email-address">
+							<label class="font-label-caps text-xs font-bold uppercase text-primary" for="email-address">
 								Email Address
 							</label>
 							<input
 								id="email-address"
 								class="h-12 w-full rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-secondary/30"
 								placeholder="sam@localbiz.com"
+								autocomplete="email"
 								required
 								name="email"
 								type="email"
@@ -59,24 +58,24 @@ import { communityPillars, inquiryTypes, site } from "../data/site";
 
 					<div class="grid grid-cols-1 gap-md">
 						<div class="space-y-2">
-							<label class="font-label-caps text-[11px] font-bold uppercase text-primary" for="inquiry-type">
+							<label class="font-label-caps text-xs font-bold uppercase text-primary" for="inquiry-type">
 								Inquiry Type
 							</label>
 							<select
 								id="inquiry-type"
-								class="h-12 w-full rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface focus:border-primary focus:ring-2 focus:ring-secondary/30"
+								class="h-12 w-full min-w-0 rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface focus:border-primary focus:ring-2 focus:ring-secondary/30"
 								name="inquiry_type"
 							>
 								{inquiryTypes.map((type) => <option>{type}</option>)}
 							</select>
 						</div>
 						<div class="space-y-2">
-							<label class="font-label-caps text-[11px] font-bold uppercase text-primary" for="target-date">
+							<label class="font-label-caps text-xs font-bold uppercase text-primary" for="target-date">
 								Target Date
 							</label>
 							<input
 								id="target-date"
-								class="h-12 w-full rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface focus:border-primary focus:ring-2 focus:ring-secondary/30"
+								class="h-12 w-full min-w-0 rounded-sm border-2 border-outline-variant bg-surface-container-lowest px-sm py-2 text-base font-medium text-on-surface focus:border-primary focus:ring-2 focus:ring-secondary/30"
 								name="target_date"
 								type="date"
 							/>
@@ -84,7 +83,7 @@ import { communityPillars, inquiryTypes, site } from "../data/site";
 					</div>
 
 					<div class="space-y-2">
-						<label class="font-label-caps text-[11px] font-bold uppercase text-primary" for="message">
+						<label class="font-label-caps text-xs font-bold uppercase text-primary" for="message">
 							Message
 						</label>
 						<textarea
@@ -109,9 +108,9 @@ import { communityPillars, inquiryTypes, site } from "../data/site";
 		</div>
 
 		<div class="flex flex-col justify-center gap-md lg:gap-lg">
-			<div class="reveal max-w-2xl space-y-md rounded-sm border-2 border-primary bg-white/82 p-lg shadow-crisp-offset backdrop-blur-sm">
+			<div class="reveal max-w-2xl space-y-md rounded-sm border-2 border-primary bg-white/82 p-md shadow-crisp-offset backdrop-blur-sm sm:p-lg">
 				<p class="font-label-caps text-xs uppercase text-secondary">Why Community Events Matter</p>
-				<h3 class="font-headline-lg text-4xl uppercase leading-none text-primary">
+				<h3 class="font-headline-lg text-headline-lg-mobile uppercase text-primary sm:text-4xl">
 					A good trivia night is bigger than the questions
 				</h3>
 				<p class="font-body-lg leading-relaxed text-on-surface">
@@ -130,7 +129,7 @@ import { communityPillars, inquiryTypes, site } from "../data/site";
 							index === 2 && "reveal-delay-3",
 						]}
 					>
-						<div class="grid grid-cols-[3rem_1fr] items-start gap-md">
+						<div class="grid grid-cols-[3rem_1fr] items-start gap-sm sm:gap-md">
 							<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-primary text-on-primary">
 								<Icon name={pillar.icon} class="text-2xl" />
 							</div>

@@ -153,15 +153,6 @@ a {
     opacity: 0.08;
 }
 
-.hero-maritime {
-    background:
-        linear-gradient(180deg, #041627 0%, #102637 100%);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-}
-
 .ocean-field {
     background-image:
         linear-gradient(rgba(244, 250, 253, 0.4), rgba(244, 250, 253, 0.46)),
@@ -349,6 +340,17 @@ a {
 
     main>section .reveal.active {
         transform: translate3d(0, 0, 0);
+    }
+
+    main.home-page>section .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .home-page .ocean-field {
+        animation: none;
     }
 }
 
